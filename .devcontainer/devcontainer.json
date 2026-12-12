@@ -1,0 +1,5 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "containerEnv": { "DEBIAN_FRONTEND": "noninteractive" },
+  "postCreateCommand": "sudo DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt install -y xfce4 xfce4-goodies tightvncserver novnc websockify binutils radare2 file python3-pip && pip3 install pefile --break-system-packages && mkdir -p ~/.vnc && printf '%s\\n' '#!/bin/sh' 'startxfce4 &' > ~/.vnc/xstartup && chmod +x ~/.vnc/xstartup && echo vscode | vncpasswd -f > ~/.vnc/passwd && chmod 600 ~/.vnc/passwd && cd /tmp && wget -q https://github.com/horsicq/DIE-engine/releases/download/3.10/die_3.10_Ubuntu_22.04_amd64.deb && sudo DEBIAN_FRONTEND=noninteractive apt install -y ./die_3.10_Ubuntu_22.04_amd64.deb"
+}
